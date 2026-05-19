@@ -236,7 +236,10 @@
             <div id="gameOverScreen" class="screen-content hidden">
                 <h1 class="screen-title text-red-500">MISSION FAILED</h1>
                 <p class="screen-text text-xl">FINAL SCORE: <span id="finalScoreVal" class="text-white">0</span></p>
-                <button id="restartBtn" class="btn">TRY AGAIN</button>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button id="restartBtn" class="btn">TRY AGAIN</button>
+                    <button id="menuBtn" class="btn">EXIT TO MENU</button>
+                </div>
             </div>
         </div>
     </div>
@@ -254,6 +257,7 @@
         const finalScoreElement = document.getElementById('finalScoreVal');
         const startBtn = document.getElementById('startBtn');
         const restartBtn = document.getElementById('restartBtn');
+        const menuBtn = document.getElementById('menuBtn');
 
         // Mobile Control Elements
         const btnUp = document.getElementById('btnUp');
@@ -758,9 +762,16 @@
             gameOverScreen.classList.remove('hidden');
         }
 
+        function showMainMenu() {
+            screens.classList.remove('hidden');
+            startScreen.classList.remove('hidden');
+            gameOverScreen.classList.add('hidden');
+        }
+
         // Event Listeners for UI
         startBtn.addEventListener('click', startGame);
         restartBtn.addEventListener('click', startGame);
+        menuBtn.addEventListener('click', showMainMenu);
 
         // Initial setup
         resizeCanvas();
